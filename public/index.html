@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaseCamp | Premium Tent Rentals</title>
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --amber-glow: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+        }
+        
+        body {
+            background: var(--bg-grad);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto 3rem auto;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 span { 
+            color: var(--amber-glow); 
+        }
+        
+        header p { 
+            color: var(--text-muted); 
+        }
+
+        /* Admin Contact Badge Component */
+        .admin-badge {
+            margin-top: 1.25rem; 
+            display: inline-block; 
+            background: rgba(245, 158, 11, 0.1); 
+            border: 1px solid rgba(245, 158, 11, 0.3); 
+            padding: 0.6rem 1.2rem; 
+            border-radius: 20px; 
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .admin-badge strong {
+            color: var(--amber-glow); 
+            margin-left: 0.35rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Product Grid Configuration Layout */
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .tent-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tent-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .tent-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .tent-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .tent-title { 
+            font-size: 1.35rem; 
+            font-weight: 600; 
+            margin-bottom: 0.5rem; 
+        }
+        
+        .tent-desc { 
+            color: var(--text-muted); 
+            font-size: 0.95rem; 
+            line-height: 1.5; 
+            margin-bottom: 1.5rem; 
+            flex-grow: 1; 
+        }
+        
+        .tent-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .tent-price { 
+            font-size: 1.25rem; 
+            font-weight: 700; 
+            color: var(--amber-glow); 
+        }
+        
+        .tent-price span { 
+            font-size: 0.85rem; 
+            color: var(--text-muted); 
+            font-weight: 400; 
+        }
+
+        .btn-rent {
+            background: var(--amber-glow);
+            color: #000;
+            border: none;
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-rent:hover { 
+            opacity: 0.9; 
+        }
+        
+        .btn-rent:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .badge-rented {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Base<span>Camp</span> Rentals</h1>
+        <p>Live real-time tent availability tracking for Mangystau camping operations.</p>
+        
+        <div class="admin-badge">
+            📞 <span style="color: var(--text-muted);">Mangystau Order Admin:</span> 
+            <strong>+7 (777) 392-5306</strong>
+        </div>
+    </header>
+
+    <main id="app"></main>
+
+    <script src="app.js"></script>
+</body>
+</html>
