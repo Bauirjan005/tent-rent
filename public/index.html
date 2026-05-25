@@ -1,96 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ49GZ1GDH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GQ49GZ1GDH');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BaseCamp | Premium Tent Rentals</title>
+    <title>BaseCamp Rentals</title>
     <style>
         :root {
-            --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --amber-glow: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --success: #10b981;
+            --success-hover: #059669;
         }
 
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-        }
-        
         body {
-            background: var(--bg-grad);
+            background: var(--bg-gradient);
             color: var(--text-main);
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0 0 3rem 0;
             min-height: 100vh;
-            padding: 2rem;
         }
 
-        header {
+        /* 🌐 НАВИГАЦИЯЛЫҚ ПАНЕЛЬ (NAVBAR) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
             max-width: 1200px;
-            margin: 0 auto 3rem auto;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-auth-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-login {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-login:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .btn-register {
+            color: #000;
+            background: var(--success);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-register:hover {
+            background: var(--success-hover);
+        }
+
+        /* 🎛️ ХЕДЕР */
+        header {
             text-align: center;
+            margin: 3rem 0;
+            padding: 0 1rem;
         }
 
         header h1 {
             font-size: 2.5rem;
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            margin-bottom: 0.5rem;
+            margin: 0 0 0.5rem 0;
         }
 
-        header h1 span { 
-            color: var(--amber-glow); 
-        }
-        
-        header p { 
-            color: var(--text-muted); 
+        header p {
+            color: var(--text-muted);
+            margin: 0;
         }
 
-        /* Admin Contact Badge Component */
-        .admin-badge {
-            margin-top: 1.25rem; 
-            display: inline-block; 
-            background: rgba(245, 158, 11, 0.1); 
-            border: 1px solid rgba(245, 158, 11, 0.3); 
-            padding: 0.6rem 1.2rem; 
-            border-radius: 20px; 
-            font-size: 0.95rem;
-            backdrop-filter: blur(4px);
+        .admin-contact {
+            display: inline-block;
+            margin-top: 1.25rem;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
-        .admin-badge strong {
-            color: var(--amber-glow); 
-            margin-left: 0.35rem;
-            letter-spacing: 0.05em;
-        }
-
-        /* Product Grid Configuration Layout */
-        #app {
+        /* 📦 ШАТЫРЛАР КАТАЛОГЫ */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
             max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
+            padding: 0 1rem;
         }
 
         .tent-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 16px;
             overflow: hidden;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
             display: flex;
             flex-direction: column;
         }
 
         .tent-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(245, 158, 11, 0.3);
+            border-color: rgba(255, 255, 255, 0.15);
         }
 
         .tent-img {
@@ -106,87 +160,174 @@
             flex-grow: 1;
         }
 
-        .tent-title { 
-            font-size: 1.35rem; 
-            font-weight: 600; 
-            margin-bottom: 0.5rem; 
+        .tent-title {
+            font-size: 1.25rem;
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
         }
-        
-        .tent-desc { 
-            color: var(--text-muted); 
-            font-size: 0.95rem; 
-            line-height: 1.5; 
-            margin-bottom: 1.5rem; 
-            flex-grow: 1; 
+
+        .tent-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0 0 1.5rem 0;
+            flex-grow: 1;
         }
-        
+
         .tent-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: auto;
         }
 
-        .tent-price { 
-            font-size: 1.25rem; 
-            font-weight: 700; 
-            color: var(--amber-glow); 
-        }
-        
-        .tent-price span { 
-            font-size: 0.85rem; 
-            color: var(--text-muted); 
-            font-weight: 400; 
+        .tent-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
         }
 
         .btn-rent {
-            background: var(--amber-glow);
+            background: var(--accent);
             color: #000;
             border: none;
-            padding: 0.65rem 1.3rem;
+            padding: 0.6rem 1.25rem;
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: opacity 0.2s ease;
+            transition: background 0.2s;
         }
 
-        .btn-rent:hover { 
-            opacity: 0.9; 
-        }
-        
-        .btn-rent:disabled {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-muted);
-            cursor: not-allowed;
+        .btn-rent:hover {
+            background: var(--accent-hover);
         }
 
         .badge-rented {
             background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
             font-weight: 600;
+        }
+
+        /* 🎨 МОДАЛЬДІ ТЕРЕЗЕ СТИЛЬДЕРІ */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #1e1b4b;
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem; cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: #fff;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
+    <nav class="navbar">
+        <div class="nav-logo">Base<span>Camp</span></div>
+        <div class="nav-auth-btns">
+            <a href="/admin/login" class="btn-login">Sign In</a>
+            <a href="/admin/register" class="btn-register">Register</a>
+        </div>
+    </nav>
+
     <header>
         <h1>Base<span>Camp</span> Rentals</h1>
         <p>Live real-time tent availability tracking for Mangystau camping operations.</p>
-        
-        <div class="admin-badge">
-            📞 <span style="color: var(--text-muted);">Mangystau Order Admin:</span> 
-            <strong>+7 (777) 392-5306</strong>
+        <div class="admin-contact">
+            📞 Mangystau Order Admin: +7 (777) 392-5306
         </div>
     </header>
 
-    <main id="app"></main>
+    <main class="catalog-grid" id="app"></main>
 
-    <script src="app.js"></script>
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 class="modal-title">Rent Setup</h3>
+            <p id="modalTentTitle" style="color: var(--text-muted); margin: 0 0 1.5rem 0; font-size: 0.95rem;"></p>
+            
+            <form id="orderForm">
+                <input type="hidden" id="tentId">
+                <div class="form-group">
+                    <label for="clientName">Your Name / Имя</label>
+                    <input type="text" id="clientName" required placeholder="e.g., Bauirjan">
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Phone Number / Телефон</label>
+                    <input type="tel" id="clientPhone" required placeholder="+7 (7xx) xxx-xxxx">
+                </div>
+                <button type="submit" class="btn-submit">Submit Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
 </body>
 </html>
